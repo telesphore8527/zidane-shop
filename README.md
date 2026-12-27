@@ -68,14 +68,6 @@ Tant que le numéro WhatsApp est `237600000000`, le site le signale dans la cons
 2. Ajoutez une chaussure avec des photos.
 3. Vérifiez qu'elle apparaît sur le catalogue (jusqu'à 1 minute de délai) et que « Commander » ouvre WhatsApp avec le bon message.
 
-## Utilisation par Zidane
-
-- **Ajouter** : photos (jusqu'à 4, réduites automatiquement), nom, catégorie, prix détail, prix gros et minimum, pointures, couleurs.
-- **Supprimer** : bouton de suppression, puis confirmation. Les photos sont aussi supprimées d'ImageKit.
-- Un nouvel article reçoit l'étiquette « Nouveau » pendant 30 jours.
-- La session dure 3 jours, puis le mot de passe est redemandé.
-- Le lien `/admin.html` n'est affiché nulle part sur le site et n'est pas indexé par Google. Il suffit de le garder en favori.
-
 ## Bon à savoir
 
 - **Cache** : le catalogue est mis en cache 60 secondes pour ménager les crédits gratuits Netlify (300 par mois). Une chaussure ajoutée peut mettre jusqu'à 1 minute à apparaître.
