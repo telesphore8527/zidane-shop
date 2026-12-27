@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace privé | Zidane Shop</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c3b2e">
+  <link rel="preload" href="/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin-body">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="admin-top on-dark">
+    <div class="wrap admin-top__bar">
+      <a class="brand" href="/"><span class="brand__hole" aria-hidden="true"></span>Zidane Shop</a>
+      <button type="button" class="btn btn--ghost btn--sm" id="logout" hidden>Se déconnecter</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="login" id="login" hidden aria-labelledby="login-title">
+      <h1 id="login-title">Espace privé</h1>
+      <p class="lead">Connectez-vous pour ajouter ou supprimer des chaussures.</p>
+      <form class="panel admin-form" id="login-form" novalidate>
+        <label class="field"><span>Mot de passe</span><input class="input" type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary btn--block">Se connecter</button>
+      </form>
+    </section>
+
+    <div class="wrap admin-layout" id="app" hidden>
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Ajouter une chaussure</h2>
+        <form class="admin-form" id="add-form" novalidate>
+          <div class="field">
+            <span id="photos-label">Photos</span>
+            <label class="drop">
+              <input type="file" id="photos" accept="image/*" multiple aria-labelledby="photos-label">
+              <span id="photos-icon"></span>
+              <span>Choisir des photos</span>
+              <small>Jusqu'à 4 photos. La première est la photo principale.</small>
+            </label>
+            <div class="previews" id="previews"></div>
+          </div>
+
+          <label class="field"><span>Nom de la chaussure</span><input class="input" name="name" maxlength="80" required placeholder="Basket Aéro blanche"></label>
+          <label class="field"><span>Catégorie</span><select class="select" name="category" id="category" required></select></label>
+
+          <div class="two">
+            <label class="field"><span>Prix au détail (FCFA)</span><input class="input" name="priceRetail" type="number" inputmode="numeric" min="1" step="1" required placeholder="15000"></label>
+            <label class="field"><span>Prix de gros (FCFA)</span><input class="input" name="priceWholesale" type="number" inputmode="numeric" min="1" step="1" placeholder="12000"></label>
+          </div>
+          <label class="field" id="min-field" hidden><span>Minimum en gros (paires)</span><input class="input" name="wholesaleMin" type="number" inputmode="numeric" min="1" step="1" value="6"></label>
+
+          <fieldset class="notches" id="sizes"></fieldset>
+
+          <label class="field"><span>Couleurs (séparées par une virgule)</span><input class="input" name="colors" maxlength="200" placeholder="Noir, Blanc"></label>
+          <label class="field"><span>Description (facultatif)</span><textarea class="textarea" name="description" maxlength="600" placeholder="Matière, confort, occasion…"></textarea></label>
+
+          <p class="form-error" id="add-error" role="alert" hidden></p>
+          <div class="progress" id="progress" hidden aria-hidden="true"><i></i></div>
+          <button type="submit" class="btn btn--primary btn--block" id="publish">Publier la chaussure</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">Mes chaussures</h2>
+        <p class="fine" id="list-count" aria-live="polite"></p>
+        <div class="admin-list" id="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Supprimer cette chaussure ?</h2>
+      <p class="muted" id="confirm-text"></p>
+      <div class="state__actions">
+        <button type="submit" value="cancel" class="btn btn--ghost">Garder</button>
+        <button type="submit" value="ok" class="btn btn--danger" id="confirm-ok">Supprimer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

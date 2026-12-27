@@ -1,0 +1,11 @@
+{
+  "name": "zidane-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site vitrine Zidane Shop : HTML/CSS/JS, fonctions Netlify, base Neon, photos ImageKit.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
